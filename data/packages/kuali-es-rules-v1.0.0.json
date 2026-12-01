@@ -1,0 +1,264 @@
+{
+  "header": {
+    "kind": "es-rules",
+    "packageVersion": "1.0.0",
+    "formatVersion": 1,
+    "createdAt": "2026-11-09T03:30:29.078Z",
+    "generatedBy": "kuali-corpus-tools",
+    "counts": {
+      "stopWords": 33,
+      "synonyms": 6,
+      "verbMap": 35,
+      "painTokens": 9,
+      "symptomVerbs": 3,
+      "emotionVerbs": 2,
+      "durationIgnores": 6,
+      "frequencyTokens": 6
+    },
+    "checksum": "sha256:0b415ec5050e0f8484011a1cffa16c1ccc2a75f97dca1408db4f601f4890a831",
+    "sources": [
+      "Reglas del análisis del español"
+    ]
+  },
+  "rules": {
+    "stopWords": [
+      "el",
+      "la",
+      "los",
+      "las",
+      "un",
+      "una",
+      "unos",
+      "unas",
+      "de",
+      "del",
+      "al",
+      "y",
+      "o",
+      "u",
+      "a",
+      "e",
+      "en",
+      "con",
+      "sin",
+      "por",
+      "para",
+      "que",
+      "como",
+      "cuando",
+      "donde",
+      "me",
+      "te",
+      "se",
+      "le",
+      "les",
+      "mi",
+      "tu",
+      "su"
+    ],
+    "synonyms": [
+      [
+        "panza",
+        "estomago"
+      ],
+      [
+        "barriga",
+        "estomago"
+      ],
+      [
+        "vientre",
+        "estomago"
+      ],
+      [
+        "abdomen",
+        "estomago"
+      ],
+      [
+        "gripa",
+        "gripe"
+      ],
+      [
+        "resfriado",
+        "gripe"
+      ]
+    ],
+    "verbMap": [
+      [
+        "tengo",
+        "tener"
+      ],
+      [
+        "tienes",
+        "tener"
+      ],
+      [
+        "tiene",
+        "tener"
+      ],
+      [
+        "tenemos",
+        "tener"
+      ],
+      [
+        "tienen",
+        "tener"
+      ],
+      [
+        "tuve",
+        "tener"
+      ],
+      [
+        "tuvo",
+        "tener"
+      ],
+      [
+        "tenia",
+        "tener"
+      ],
+      [
+        "tendra",
+        "tener"
+      ],
+      [
+        "tendria",
+        "tener"
+      ],
+      [
+        "siento",
+        "sentir"
+      ],
+      [
+        "sientes",
+        "sentir"
+      ],
+      [
+        "siente",
+        "sentir"
+      ],
+      [
+        "sentimos",
+        "sentir"
+      ],
+      [
+        "sienten",
+        "sentir"
+      ],
+      [
+        "presento",
+        "presentar"
+      ],
+      [
+        "presentas",
+        "presentar"
+      ],
+      [
+        "presenta",
+        "presentar"
+      ],
+      [
+        "presentamos",
+        "presentar"
+      ],
+      [
+        "presentan",
+        "presentar"
+      ],
+      [
+        "estoy",
+        "estar"
+      ],
+      [
+        "estas",
+        "estar"
+      ],
+      [
+        "esta",
+        "estar"
+      ],
+      [
+        "estamos",
+        "estar"
+      ],
+      [
+        "estan",
+        "estar"
+      ],
+      [
+        "debe",
+        "deber"
+      ],
+      [
+        "debes",
+        "deber"
+      ],
+      [
+        "deben",
+        "deber"
+      ],
+      [
+        "tomo",
+        "tomar"
+      ],
+      [
+        "tomas",
+        "tomar"
+      ],
+      [
+        "toma",
+        "tomar"
+      ],
+      [
+        "tomamos",
+        "tomar"
+      ],
+      [
+        "toman",
+        "tomar"
+      ],
+      [
+        "tome",
+        "tomar"
+      ],
+      [
+        "tomen",
+        "tomar"
+      ]
+    ],
+    "painTokens": [
+      "dolor",
+      "dolores",
+      "duele",
+      "duelen",
+      "lastima",
+      "lastimar",
+      "arde",
+      "ardor",
+      "punza"
+    ],
+    "symptomVerbs": [
+      "tener",
+      "presentar",
+      "sentir"
+    ],
+    "emotionVerbs": [
+      "sentir",
+      "estar"
+    ],
+    "durationIgnores": [
+      "desde",
+      "hace",
+      "cuanto",
+      "cuantos",
+      "cuanta",
+      "cuantas"
+    ],
+    "frequencyTokens": [
+      "veces",
+      "diario",
+      "diariamente",
+      "cada",
+      "semana",
+      "semanas"
+    ]
+  }
+}

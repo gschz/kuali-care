@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Kuali-Care
+Comment=Prototipo offline-first de asistencia a la comunicación médica Wixárika–Español
+Exec=kuali-care
+Icon=kuali-care
+Terminal=false
+Categories=Education;MedicalSoftware;Utility;
+Keywords=traductor;wixarika;médico;salud;lenguas indígenas;
+StartupWMClass=Kuali-Care

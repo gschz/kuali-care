@@ -1,0 +1,42 @@
+# Maintainer: Kuali-Care <https://github.com/gschz/kuali-care>
+#
+# Paquete binario: el binario se compila fuera (CI con `tauri build --no-bundle`)
+# y este PKGBUILD solo lo empaqueta.
+#
+# Uso:
+#   bun install && bun run tauri build --no-bundle
+#   cd packaging/arch && makepkg -f
+#
+pkgname=kuali-care
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Traductor médico para lenguas indígenas"
+arch=('x86_64')
+url="https://github.com/gschz/kuali-care"
+license=('PolyForm Noncommercial License 1.0.0')
+depends=('webkit2gtk-4.1' 'gtk3')
+options=('!strip')
+source=()
+sha256sums=()
+
+_repo_root="$startdir/../.."
+
+package() {
+  install -Dm755 "$_repo_root/src-tauri/target/release/Kuali-Care" \
+    "$pkgdir/usr/bin/kuali-care"
+
+  install -Dm644 "$startdir/kuali-care.desktop" \
+    "$pkgdir/usr/share/applications/kuali-care.desktop"
+
+  install -Dm644 "$_repo_root/src-tauri/icons/32x32.png" \
+    "$pkgdir/usr/share/icons/hicolor/32x32/apps/kuali-care.png"
+  install -Dm644 "$_repo_root/src-tauri/icons/64x64.png" \
+    "$pkgdir/usr/share/icons/hicolor/64x64/apps/kuali-care.png"
+  install -Dm644 "$_repo_root/src-tauri/icons/128x128.png" \
+    "$pkgdir/usr/share/icons/hicolor/128x128/apps/kuali-care.png"
+  install -Dm644 "$_repo_root/src-tauri/icons/128x128@2x.png" \
+    "$pkgdir/usr/share/icons/hicolor/256x256/apps/kuali-care.png"
+
+  install -Dm644 "$_repo_root/LICENSE" \
+    "$pkgdir/usr/share/licenses/kuali-care/LICENSE"
+}

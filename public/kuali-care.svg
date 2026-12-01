@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">Kuali-Care</title>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14b8a6"/>
+      <stop offset="1" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="224" fill="url(#background)"/>
+  <path
+    fill="#fff"
+    transform="translate(0 24)"
+    d="M512 822 188 498c-82-82-82-216 0-298 82-82 216-82 298 0l26 26 26-26c82-82 216-82 298 0 82 82 82 216 0 298L512 822Zm-175-496c-43-43-113-43-156 0-43 43-43 113 0 156l331 331 331-331c43-43 43-113 0-156-43-43-113-43-156 0L512 602 337 427Z"
+  />
+</svg>

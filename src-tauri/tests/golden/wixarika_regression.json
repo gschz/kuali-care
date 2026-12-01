@@ -1,0 +1,86 @@
+[
+  {
+    "input": "¿Qué le duele?",
+    "source_lang": "es",
+    "target_lang": "wix",
+    "expected_output": "¿piicucuíne?"
+  },
+  {
+    "input": "Tengo dolor de cabeza",
+    "source_lang": "es",
+    "target_lang": "wix",
+    "expected_output": "xeiyárica 'Umeete kwiniya"
+  },
+  {
+    "input": "Me duele el estómago",
+    "source_lang": "es",
+    "target_lang": "wix",
+    "expected_output": "Me duele el huriépa"
+  },
+  {
+    "input": "Tengo fiebre",
+    "source_lang": "es",
+    "target_lang": "wix",
+    "expected_output": "Xeiyárica fiebre"
+  },
+  {
+    "input": "¿Qué tienes?",
+    "source_lang": "es",
+    "target_lang": "wix",
+    "expected_output": "¿Hái tienes?"
+  },
+  {
+    "input": "Tengo sueno",
+    "source_lang": "es",
+    "target_lang": "wix",
+    "expected_output": "nepeucum+c+"
+  },
+  {
+    "input": "Tengo hambre",
+    "source_lang": "es",
+    "target_lang": "wix",
+    "expected_output": "haacam++ya"
+  },
+  {
+    "input": "Estoy enfermo",
+    "source_lang": "es",
+    "target_lang": "wix",
+    "expected_output": "p+ticúuye"
+  },
+  {
+    "input": "Tengo diarrea",
+    "source_lang": "es",
+    "target_lang": "wix",
+    "expected_output": "haacuísi"
+  },
+  {
+    "input": "Tengo tos",
+    "source_lang": "es",
+    "target_lang": "wix",
+    "expected_output": "xeiyárica cuquíya"
+  },
+  {
+    "input": "Siento tristeza",
+    "source_lang": "es",
+    "target_lang": "wix",
+    "expected_output": "hiiveríca"
+  },
+  {
+    "input": "piicucuíne",
+    "source_lang": "wix",
+    "target_lang": "es",
+    "expected_output": "que te duele"
+  },
+  {
+    "input": "t+cúuye",
+    "source_lang": "wix",
+    "target_lang": "es",
+    "expected_output": "t+cúuye"
+  },
+  {
+    "input": "nepeucum+c+",
+    "source_lang": "wix",
+    "target_lang": "es",
+    "expected_output": "tengo sueno"
+  }
+]

@@ -1,0 +1,36 @@
+[project]
+name = "kuali-corpus-tools"
+version = "0.1.0"
+description = "Herramientas de curación y generación del corpus de Kuali-Care"
+requires-python = ">=3.12"
+dependencies = [
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/corpus_tools"]
+
+[project.scripts]
+kuali-corpus-generate = "corpus_tools.generate:main"
+kuali-corpus-validate = "corpus_tools.validate:main"
+kuali-corpus-duplicates = "corpus_tools.duplicates:main"
+kuali-corpus-migrate = "corpus_tools.migrate:main"
+kuali-hybrid-train = "corpus_tools.hybrid:main"
+kuali-hybrid-translate = "corpus_tools.hybrid:translate_main"
+kuali-hybrid-demo = "corpus_tools.hybrid:demo_main"
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

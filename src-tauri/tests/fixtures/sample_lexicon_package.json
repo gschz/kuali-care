@@ -1,0 +1,80 @@
+{
+  "header": {
+    "kind": "lexicon",
+    "packageVersion": "0.0.1",
+    "formatVersion": 1,
+    "languageCode": "hch",
+    "languageName": "Wixárika",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "generatedBy": "kuali-corpus-tools",
+    "counts": {
+      "concepts": 3,
+      "translations": 3
+    },
+    "checksum": "sha256:be974b8b70ba0b4626723905d3039eb1e75a1b25cd0a7bc974cbe79be96c4041",
+    "sources": [
+      "Fixture de prueba del generador de corpus (F-3)"
+    ]
+  },
+  "concepts": [
+    {
+      "id": "kuali-fix-c1",
+      "spanishText": "dolor de cabeza",
+      "category": "sintomas",
+      "subcategory": null,
+      "description": null,
+      "criticality": 2
+    },
+    {
+      "id": "kuali-fix-c2",
+      "spanishText": "fiebre",
+      "category": "sintomas",
+      "subcategory": "general",
+      "description": "Temperatura corporal elevada",
+      "criticality": 1
+    },
+    {
+      "id": "kuali-fix-c3",
+      "spanishText": "estómago",
+      "category": "anatomia",
+      "subcategory": null,
+      "description": null,
+      "criticality": 0
+    }
+  ],
+  "translations": [
+    {
+      "id": "kuali-fix-t1",
+      "conceptId": "kuali-fix-c1",
+      "languageCode": "hch",
+      "text": "kuali-fix-dolor-cabeza",
+      "variant": null,
+      "notes": null,
+      "source": "curated",
+      "status": "APPROVED",
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "kuali-fix-t2",
+      "conceptId": "kuali-fix-c2",
+      "languageCode": "hch",
+      "text": "kuali-fix-fiebre",
+      "variant": "kuali-fix-fiebre-alta",
+      "notes": "Nota de prueba",
+      "source": "curated",
+      "status": "APPROVED",
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "kuali-fix-t3",
+      "conceptId": "kuali-fix-c3",
+      "languageCode": "hch",
+      "text": "kuali-fix-estomago",
+      "variant": null,
+      "notes": null,
+      "source": "curated",
+      "status": "APPROVED",
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    }
+  ]
+}

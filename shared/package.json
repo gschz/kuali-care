@@ -1,0 +1,42 @@
+{
+  "name": "@kuali/shared",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./src/index.ts",
+      "types": "./src/index.ts"
+    },
+    "./eslint": {
+      "import": "./eslint.config.js",
+      "types": "./eslint.config.js"
+    },
+    "./prettier": {
+      "import": "./prettier.config.js",
+      "types": "./prettier.config.js"
+    },
+    "./tsconfig": {
+      "default": "./tsconfig.json"
+    }
+  },
+  "scripts": {
+    "lint": "eslint",
+    "format": "prettier --write . --ignore-path ../.gitignore",
+    "check": "prettier --check . --ignore-path ../.gitignore"
+  },
+  "dependencies": {
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@tanstack/eslint-config": "latest",
+    "@types/node": "^22.10.2",
+    "@typescript-eslint/eslint-plugin": "^8.66.0",
+    "@typescript-eslint/parser": "^8.66.0",
+    "eslint": "^9.20.0",
+    "eslint-import-resolver-typescript": "^4.4.5",
+    "eslint-plugin-import-x": "^4.17.1",
+    "prettier": "^3.8.1",
+    "typescript": "~5.8.3"
+  }
+}

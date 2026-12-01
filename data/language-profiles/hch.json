@@ -1,0 +1,213 @@
+{
+  "formatVersion": 1,
+  "kind": "language-profile",
+  "languageCode": "hch",
+  "languageName": "Wixárika",
+  "variant": null,
+  "orthography": {
+    "profileId": "mager2018-operational",
+    "description": "Perfil ortográfico único operativo para la demostración; no asigna variante lingüística.",
+    "alphabet": [
+      "a",
+      "e",
+      "h",
+      "i",
+      "+",
+      "k",
+      "m",
+      "n",
+      "p",
+      "r",
+      "t",
+      "s",
+      "u",
+      "w",
+      "x",
+      "y",
+      "'"
+    ],
+    "alphabetNotes": [
+      {
+        "symbol": "a",
+        "category": "Vocal",
+        "note": "Vocal corta."
+      },
+      {
+        "symbol": "e",
+        "category": "Vocal",
+        "note": "Vocal corta."
+      },
+      {
+        "symbol": "i",
+        "category": "Vocal",
+        "note": "Vocal corta."
+      },
+      {
+        "symbol": "+",
+        "category": "Vocal",
+        "note": "Cuarta vocal. Se usa + en la escritura operativa, en lugar de ɨ o ï."
+      },
+      {
+        "symbol": "u",
+        "category": "Vocal",
+        "note": "Vocal corta."
+      },
+      {
+        "symbol": "h",
+        "category": "Consonante",
+        "note": "Consonante del alfabeto operativo."
+      },
+      {
+        "symbol": "k",
+        "category": "Consonante",
+        "note": "Consonante del alfabeto operativo."
+      },
+      {
+        "symbol": "m",
+        "category": "Consonante",
+        "note": "Consonante del alfabeto operativo."
+      },
+      {
+        "symbol": "n",
+        "category": "Consonante",
+        "note": "Consonante del alfabeto operativo."
+      },
+      {
+        "symbol": "p",
+        "category": "Consonante",
+        "note": "Consonante del alfabeto operativo."
+      },
+      {
+        "symbol": "r",
+        "category": "Consonante",
+        "note": "Consonante del alfabeto operativo."
+      },
+      {
+        "symbol": "t",
+        "category": "Consonante",
+        "note": "Consonante del alfabeto operativo."
+      },
+      {
+        "symbol": "s",
+        "category": "Consonante",
+        "note": "Consonante del alfabeto operativo."
+      },
+      {
+        "symbol": "w",
+        "category": "Consonante",
+        "note": "Consonante del alfabeto operativo."
+      },
+      {
+        "symbol": "x",
+        "category": "Consonante",
+        "note": "Consonante del alfabeto operativo."
+      },
+      {
+        "symbol": "y",
+        "category": "Consonante",
+        "note": "Consonante del alfabeto operativo."
+      },
+      {
+        "symbol": "'",
+        "category": "Glotal",
+        "note": "Apóstrofo glotal. Se conserva como símbolo de escritura."
+      }
+    ],
+    "shortVowels": ["a", "e", "i", "u", "+"],
+    "longVowels": ["aa", "ee", "ii", "uu", "++"],
+    "glottal": "'",
+    "morphemeBoundary": "-",
+    "safeMappings": {
+      "ɨ": "+",
+      "ï": "+",
+      "ü": "+",
+      "Ï": "+",
+      "Ü": "+",
+      "Ɨ": "+",
+      "Ʉ": "+",
+      "‘": "'",
+      "’": "'",
+      "ʻ": "'",
+      "ʼ": "'",
+      "＇": "'"
+    },
+    "unresolvedSourceCharacters": ["c", "q", "v", "á", "é", "í", "ó", "ú", "ü"],
+    "policy": "Conserva la fuente original y los caracteres no resueltos; normaliza únicamente las asignaciones seguras.",
+    "sourceAlphabetSection": {
+      "source": "Pueblos Originarios, Alfabeto Huichol. Pronunciación",
+      "removedConceptIds": [
+        "c2428",
+        "c2429",
+        "c2430",
+        "c2431",
+        "c2432",
+        "c2433",
+        "c2434",
+        "c2435",
+        "c2436",
+        "c2437",
+        "c2438",
+        "c2439",
+        "c2440",
+        "c2441",
+        "c2442",
+        "c2443",
+        "c2444",
+        "c2445",
+        "c2446",
+        "c2447",
+        "c2448"
+      ],
+      "policy": "Aquí se almacenan explicaciones de pronunciación no léxicas, no como conceptos de diccionario."
+    },
+    "pronunciationInventory": [
+      "a",
+      "c",
+      "e",
+      "h",
+      "i",
+      "m",
+      "n",
+      "p",
+      "q",
+      "r",
+      "s",
+      "t",
+      "u",
+      "v",
+      "x",
+      "y",
+      "'",
+      "ï",
+      "*",
+      "aa"
+    ]
+  },
+  "exclusionsFromLexicon": [
+    {
+      "sourceConceptId": "c2447",
+      "sourceTranslationId": "t2447",
+      "kind": "orthographic_note",
+      "descriptionEs": "Las vocales dobles indican una vocal larga.",
+      "form": "aa"
+    },
+    {
+      "sourceConceptId": "c2448",
+      "sourceTranslationId": "t2448",
+      "kind": "suffix",
+      "function": "plural_noun",
+      "descriptionEs": "Marca de plural de sustantivos.",
+      "form": "-te",
+      "example": {
+        "singular": "cacái",
+        "plural": "cacáite"
+      }
+    }
+  ],
+  "migration": {
+    "removedNonLexicalConcepts": 2,
+    "normalizedHchTranslations": 1279,
+    "nativeReview": false,
+    "source": "Pueblos originarios / Extracción del legado Grimes-McIntosh, además de adiciones seleccionadas"
+  }
+}

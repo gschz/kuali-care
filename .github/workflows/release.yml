@@ -1,0 +1,194 @@
+name: Release
+
+# Publica instaladores como assets de un GitHub Release.
+#
+# Disparadores:
+#   - push de un tag `v*`  (ej. git tag v0.1.0 && git push origin v0.1.0)
+#   - manual: Actions → Release → Run workflow (indicando el tag)
+#
+# Notas:
+#   - La versión de la app sale de `src-tauri/tauri.conf.json`; mantenerla en
+#     sync con el tag antes de publicar.
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag a publicar (ej. v0.1.0)'
+        required: true
+        type: string
+
+concurrency:
+  group: release-${{ github.event_name == 'push' && github.ref_name || inputs.tag }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  validate:
+    runs-on: ubuntu-22.04
+    env:
+      RELEASE_TAG: ${{ github.event_name == 'push' && github.ref_name || inputs.tag }}
+    steps:
+      - name: Checkout release tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.RELEASE_TAG }}
+
+      - name: Validate release tag and versions
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([-.][0-9A-Za-z.-]+)?$ ]] \
+            || { echo "Invalid release tag: $RELEASE_TAG"; exit 1; }
+          version="${RELEASE_TAG#v}"
+          package_version="$(node -p "require('./package.json').version")"
+          tauri_version="$(node -p "require('./src-tauri/tauri.conf.json').version")"
+          cargo_version="$(sed -n 's/^version = "\(.*\)"/\1/p' src-tauri/Cargo.toml | head -1)"
+          lock_version="$(sed -n '/^name = "Kuali-Care"$/{n;s/^version = "\(.*\)"/\1/p;}' src-tauri/Cargo.lock)"
+          for pair in \
+            "package.json:$package_version" \
+            "tauri.conf.json:$tauri_version" \
+            "Cargo.toml:$cargo_version" \
+            "Cargo.lock:$lock_version"; do
+            name="${pair%%:*}"
+            actual="${pair#*:}"
+            [[ "$actual" == "$version" ]] \
+              || { echo "$name declares $actual, expected $version"; exit 1; }
+          done
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+
+      - name: Install JS dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Run frontend validation
+        run: |
+          bunx eslint src
+          bunx tsc --noEmit -p tsconfig.json
+          bun run test
+          bun run build
+
+  release:
+    needs: validate
+    env:
+      TAG: ${{ github.event_name == 'push' && github.ref_name || inputs.tag }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: ubuntu-22.04
+            bundles: appimage,deb
+          - platform: windows-latest
+            # NSIS + MSI. Nota: el target MSI (WiX) exige versiones numéricas
+            # sin pre-release alfanumérico (rechaza p. ej. "beta.1") — solo
+            # válido para releases con versiones estables (v0.1.0, v0.2.0, ...).
+            bundles: nsis,msi
+    runs-on: ${{ matrix.platform }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Linux system dependencies
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libappindicator3-dev \
+            librsvg2-dev \
+            patchelf
+
+      - name: Install JS dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build and publish
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ env.TAG }}
+          releaseName: 'Kuali-Care __VERSION__'
+          releaseBody: |
+            Instaladores generados automáticamente para **Kuali-Care __VERSION__**.
+
+            | Plataforma | Archivos |
+            | --- | --- |
+            | Linux (Debian/Ubuntu) | `.deb` — recomendado |
+            | Linux (AppImage) | `.AppImage` — solo en sistemas con stack WebKit/GTK compatible con Ubuntu 22.04 |
+            | Linux (Arch) | `.pkg.tar.zst` — instalable con `pacman -U` |
+            | Windows | `.msi` + `.exe` (NSIS) |
+
+            > Los instaladores de Windows no están firmados.
+            > El `.AppImage` empaqueta WebKit/GTK de Ubuntu 22.04 y **puede no renderizar** en distros con stack más nuevo (p. ej. Arch). En ese caso usa `.deb`, `.pkg.tar.zst` o compila localmente.
+          releaseDraft: true
+          prerelease: ${{ contains(env.TAG, '-') }}
+          args: --bundles ${{ matrix.bundles }}
+
+  # Paquete nativo de Arch (.pkg.tar.zst). El AppImage no es portable a Arch
+  # (bundlea el stack WebKit/GTK de Ubuntu 22.04); este paquete usa el del
+  # sistema, igual que el .deb.
+  arch-package:
+    needs: release
+    if: ${{ needs.release.result == 'success' }}
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:base-devel
+    env:
+      TAG: ${{ github.event_name == 'push' && github.ref_name || inputs.tag }}
+    steps:
+      - name: Install build dependencies
+        run: |
+          pacman -Sy --noconfirm archlinux-keyring
+          pacman -Su --noconfirm --needed rust git curl unzip shadow webkit2gtk-4.1 librsvg
+          curl -fsSL https://bun.sh/install | bash
+          echo "$HOME/.bun/bin" >> "$GITHUB_PATH"
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      - name: Build binary
+        run: |
+          bun install --frozen-lockfile
+          bun run tauri build --no-bundle
+
+      - name: Build Arch package
+        run: |
+          ver="${TAG#v}"
+          sed -i "s/^pkgver=.*/pkgver=${ver//-/.}/" packaging/arch/PKGBUILD
+          useradd -m builder
+          chown -R builder:builder packaging/arch
+          chmod -R a+rX src-tauri/target/release/Kuali-Care src-tauri/icons
+          su builder -c "cd packaging/arch && makepkg -f --noconfirm"
+
+      - name: Upload to release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.TAG }}
+          draft: true
+          prerelease: ${{ contains(env.TAG, '-') }}
+          files: packaging/arch/*.pkg.tar.zst

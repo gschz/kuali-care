@@ -1,0 +1,158 @@
+{
+  "concepts": [
+    {
+      "id": "c1",
+      "spanishText": "demo-saludo",
+      "category": "general",
+      "subcategory": null,
+      "description": "Entrada de demostración multi-lengua.",
+      "criticality": 0
+    },
+    {
+      "id": "c2",
+      "spanishText": "demo-dolor de cabeza",
+      "category": "dolor",
+      "subcategory": null,
+      "description": "Entrada de demostración multi-lengua.",
+      "criticality": 0
+    },
+    {
+      "id": "c3",
+      "spanishText": "demo-fiebre",
+      "category": "sintomas",
+      "subcategory": null,
+      "description": "Entrada de demostración multi-lengua.",
+      "criticality": 0
+    },
+    {
+      "id": "c4",
+      "spanishText": "demo-tos",
+      "category": "sintomas",
+      "subcategory": null,
+      "description": "Entrada de demostración multi-lengua.",
+      "criticality": 0
+    },
+    {
+      "id": "c5",
+      "spanishText": "demo-estoy enfermo",
+      "category": "salud",
+      "subcategory": null,
+      "description": "Entrada de demostración multi-lengua.",
+      "criticality": 0
+    },
+    {
+      "id": "c6",
+      "spanishText": "demo-tengo hambre",
+      "category": "salud",
+      "subcategory": null,
+      "description": "Entrada de demostración multi-lengua.",
+      "criticality": 0
+    },
+    {
+      "id": "c7",
+      "spanishText": "demo-agua",
+      "category": "general",
+      "subcategory": null,
+      "description": "Entrada de demostración multi-lengua.",
+      "criticality": 0
+    },
+    {
+      "id": "c8",
+      "spanishText": "demo-medicina",
+      "category": "salud",
+      "subcategory": null,
+      "description": "Entrada de demostración multi-lengua.",
+      "criticality": 0
+    }
+  ],
+  "translations": [
+    {
+      "id": "t1",
+      "conceptId": "c1",
+      "languageCode": "nay",
+      "text": "demo-nay-saludo",
+      "variant": null,
+      "notes": "Entrada DEMO — no es contenido nayeeri real.",
+      "source": "demo",
+      "status": "APPROVED",
+      "createdAt": "2026-10-25T00:00:00.000Z"
+    },
+    {
+      "id": "t2",
+      "conceptId": "c2",
+      "languageCode": "nay",
+      "text": "demo-nay-dolor-cabeza",
+      "variant": null,
+      "notes": "Entrada DEMO — no es contenido nayeeri real.",
+      "source": "demo",
+      "status": "APPROVED",
+      "createdAt": "2026-10-25T00:00:00.000Z"
+    },
+    {
+      "id": "t3",
+      "conceptId": "c3",
+      "languageCode": "nay",
+      "text": "demo-nay-fiebre",
+      "variant": null,
+      "notes": "Entrada DEMO — no es contenido nayeeri real.",
+      "source": "demo",
+      "status": "APPROVED",
+      "createdAt": "2026-10-25T00:00:00.000Z"
+    },
+    {
+      "id": "t4",
+      "conceptId": "c4",
+      "languageCode": "nay",
+      "text": "demo-nay-tos",
+      "variant": null,
+      "notes": "Entrada DEMO — no es contenido nayeeri real.",
+      "source": "demo",
+      "status": "APPROVED",
+      "createdAt": "2026-10-25T00:00:00.000Z"
+    },
+    {
+      "id": "t5",
+      "conceptId": "c5",
+      "languageCode": "nay",
+      "text": "demo-nay-enfermo",
+      "variant": null,
+      "notes": "Entrada DEMO — no es contenido nayeeri real.",
+      "source": "demo",
+      "status": "APPROVED",
+      "createdAt": "2026-10-25T00:00:00.000Z"
+    },
+    {
+      "id": "t6",
+      "conceptId": "c6",
+      "languageCode": "nay",
+      "text": "demo-nay-hambre",
+      "variant": null,
+      "notes": "Entrada DEMO — no es contenido nayeeri real.",
+      "source": "demo",
+      "status": "APPROVED",
+      "createdAt": "2026-10-25T00:00:00.000Z"
+    },
+    {
+      "id": "t7",
+      "conceptId": "c7",
+      "languageCode": "nay",
+      "text": "demo-nay-agua",
+      "variant": null,
+      "notes": "Entrada DEMO — no es contenido nayeeri real.",
+      "source": "demo",
+      "status": "APPROVED",
+      "createdAt": "2026-10-25T00:00:00.000Z"
+    },
+    {
+      "id": "t8",
+      "conceptId": "c8",
+      "languageCode": "nay",
+      "text": "demo-nay-medicina",
+      "variant": null,
+      "notes": "Entrada DEMO — no es contenido nayeeri real.",
+      "source": "demo",
+      "status": "APPROVED",
+      "createdAt": "2026-10-25T00:00:00.000Z"
+    }
+  ]
+}
