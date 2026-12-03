@@ -20,11 +20,11 @@
 >
 > **Disponibilidad de los recursos lingüísticos**
 >
-> Esta publicación contiene el código fuente del proyecto, pero no incluye determinados diccionarios, corpus lingüísticos, cartuchos clínicos ni modelos experimentales utilizados durante su desarrollo. Sus condiciones de redistribución no han podido verificarse suficientemente y, por precaución, se mantienen fuera de la publicación pública. Los archivos privados de desarrollo no forman parte de esta publicación.
+> Esta publicación contiene el código fuente del proyecto, pero no incluye determinados diccionarios, corpus lingüísticos ni modelos experimentales utilizados durante su desarrollo. Sus condiciones de redistribución no han podido verificarse suficientemente y, por precaución, se mantienen fuera de la publicación pública. Los archivos privados de desarrollo no forman parte de esta publicación.
 >
 > La licencia de Kuali-Care se aplica exclusivamente a los materiales originales del software que están bajo los derechos de sus autores; no concede derechos sobre corpus, datos o recursos de terceros.
 >
-> En consecuencia, algunas funciones de traducción pueden estar limitadas o no disponibles en esta versión sin la incorporación de cartuchos lingüísticos cuya redistribución y utilización estén debidamente autorizadas.
+> Esta publicación no incluye cartuchos léxicos ni clínicos de Wixárika preinstalados; los recursos integrados correspondientes están vacíos. Por eso, tras una instalación limpia, la aplicación no ofrece traducción al Wixárika lista para usar. Para habilitar esta función, es necesario importar cartuchos compatibles cuyo uso y redistribución estén debidamente autorizados.
 
 ### Acerca de
 
@@ -100,11 +100,11 @@ Presentado en ExpoCiencias Nacional 2026 - Nuevo León, México. Proyecto partic
 >
 > **Linguistic Resources Availability**
 >
-> This release contains the project's source code but excludes certain dictionaries, linguistic corpora, clinical phrase packages and experimental models used during development. Their redistribution permissions have not been sufficiently verified and, as a precaution, they are not included in this public release. Private development files are not part of this publication.
+> This release contains the project's source code but excludes certain dictionaries, linguistic corpora and experimental models used during development. Their redistribution permissions have not been sufficiently verified and, as a precaution, they are not included in this public release. Private development files are not part of this publication.
 >
 > Kuali-Care's software license applies only to original software materials controlled by their respective authors. It does not grant rights to third-party corpora, datasets or other external resources.
 >
-> Consequently, some translation features may be limited or unavailable without compatible linguistic cartridges whose use and redistribution are properly authorized.
+> This release does not include pre-installed lexical or clinical cartridges for Wixárika; the corresponding built-in resources are empty. Consequently, following a clean installation, the application does not provide ready-to-use translation into Wixárika. To enable this feature, it is necessary to import compatible cartridges for which the use and redistribution have been duly authorized.
 
 ### About
 
@@ -143,7 +143,7 @@ Rust (Tauri 2) · TypeScript · React 19 · Vite · Tailwind CSS · SQLite (loca
 
 ### ExpoCiencias Nacional 2026
 
-Presented at ExpoCiencias National 2026 - Nuevo León, México. Participating project TI-S-NAY-601: an experience of development, research and presentation of a technological solution oriented to linguistic barriers in medical care.
+Presented at ExpoCiencias National 2026 - Nuevo León, Mexico. Participating project TI-S-NAY-601: an experience of development, research and presentation of a technological solution oriented to linguistic barriers in medical care.
 
 ### License & attribution
 

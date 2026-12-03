@@ -29,6 +29,12 @@ proyectos derivados:
    productos derivados sin permiso explícito.
 5. Mantengan la restricción no comercial de la licencia original.
 
+Estas condiciones de uso exceden los requisitos mínimos de PolyForm
+Noncommercial 1.0.0. Son condiciones adicionales fijadas por los autores
+del proyecto y conviene someterlas a revisión jurídica antes de tratarlas
+como cláusulas contractuales definitivas. En cambio, la licencia sí
+exige expresamente conservar el `Required Notice`.
+
 ### Fuentes y materiales de terceros
 
 **Dependencias de software** (crates de Rust, paquetes npm, herramientas
@@ -68,10 +74,24 @@ verificada):
 - Modelos estadísticos derivados de los datos anteriores (clase
   «generado a partir de varias fuentes»): tampoco se distribuyen.
 
-**Datos de demostración sintéticos** — de autoría del equipo:
-`data/packages/kuali-lexicon-nay-v1.0.0.json` es un paquete de
-demostración creado para la aplicación y etiquetado dentro de ella como
-no-contenido-real; no representa la lengua nayeeri.
+**Recursos lingüísticos y de demostración incluidos** — de autoría del
+equipo:
+
+- **Perfil ortográfico Wixárika** (`data/language-profiles/hch.json`):
+  especificación operativa elaborada para Kuali-Care, tomando como
+  referencia el trabajo de Mager et al. (2018) citado arriba. Sus
+  metadatos identifican el recurso «Pueblos Originarios, Alfabeto Huichol.
+  Pronunciación» y los elementos ortográficos excluidos durante la
+  migración léxica. No incluye el diccionario completo Grimes–McIntosh ni
+  sus 2,421 traducciones.
+- **Reglas del español** (`data/master/es-rules.json`,
+  `data/packages/kuali-es-rules-v1.0.0.json` y
+  `src-tauri/resources/es-rules.json`): recursos de normalización y
+  procesamiento del español elaborados para Kuali-Care.
+- **Datos sintéticos Nayeeri** (`data/master/lexicon-nay.json` y
+  `data/packages/kuali-lexicon-nay-v1.0.0.json`): recursos de demostración
+  creados por el equipo. No representan vocabulario ni traducciones reales
+  de la lengua Nayeeri.
 
 ### Alcance de los derechos
 
@@ -106,6 +126,12 @@ projects:
 4. Do not use the authors' or the Kuali-Care name to endorse derived
    products without explicit permission.
 5. Preserve the non-commercial restriction of the original license.
+
+These terms of use exceed the minimum requirements of PolyForm
+Noncommercial 1.0.0. They are additional terms established by the
+project authors and should be reviewed by legal counsel before being
+treated as definitive contractual clauses. The license, however,
+does expressly require that the `Required Notice` be retained.
 
 ### Third-party sources and materials
 
@@ -144,10 +170,23 @@ redistributed in this release** (redistribution status not verified):
 - Statistical models derived from the sources above ("generated from
   multiple sources" class): not distributed either.
 
-**Synthetic demonstration data** — authored by the team:
-`data/packages/kuali-lexicon-nay-v1.0.0.json` is a demonstration package
-created for the application and labelled inside it as non-real content; it
-does not represent the Nayeeri language.
+**Included linguistic and demonstration resources** — authored by the
+team:
+
+- **Wixárika orthographic profile** (`data/language-profiles/hch.json`):
+  operational specification developed for Kuali-Care, taking the work of
+  Mager et al. (2018) cited above as a reference. Its metadata identify
+  the resource "Pueblos Originarios, Alfabeto Huichol. Pronunciación" and
+  the orthographic elements excluded during lexical migration. It does not
+  include the full Grimes–McIntosh dictionary or its 2,421 translations.
+- **Spanish rules** (`data/master/es-rules.json`,
+  `data/packages/kuali-es-rules-v1.0.0.json` and
+  `src-tauri/resources/es-rules.json`): normalization and processing
+  resources for Spanish, developed for Kuali-Care.
+- **Synthetic Nayeeri data** (`data/master/lexicon-nay.json` and
+  `data/packages/kuali-lexicon-nay-v1.0.0.json`): demonstration resources
+  created by the team. They do not represent real Nayeeri vocabulary or
+  translations.
 
 ### Scope of rights
 
